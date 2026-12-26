@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@theme {
+  --color-cream: #fdf6e9;
+  --color-cocoa: #4a2511;
+  --color-crust: #d9641e;
+  --color-gold: #e8a62b;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+@layer base {
+  body { background: var(--color-cream); color: #3b2314; }
+  h1, h2, h3 { font-family: var(--font-display); }
+  button, a, select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: .55; }
+}
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full bg-crust px-5 py-2 text-sm font-semibold text-white transition hover:brightness-110; }
+  .btn-alt { @apply inline-flex items-center justify-center gap-2 rounded-full border border-cocoa/25 bg-white px-4 py-2 text-sm font-semibold text-cocoa hover:bg-amber-50; }
+  .input { @apply w-full rounded-xl border border-cocoa/20 bg-white px-3 py-2 text-sm outline-none focus:border-crust focus:ring-2 focus:ring-crust/20; }
+  .card { @apply rounded-2xl border border-cocoa/10 bg-white p-4 shadow-sm; }
+}
+@media print { header, footer, nav, .no-print { display: none !important; } }
